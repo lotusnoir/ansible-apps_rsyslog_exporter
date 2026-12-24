@@ -34,6 +34,29 @@ Unlike most Prometheus exporters, `rsyslog_exporter` is not a long-running daemo
 | OracleLinux | 8, 9, 10 |
 | RedHat | 8, 9, 10 |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 21.3 s | 3.3 s | 1 |
+| debian12 | 27.3 s | 3.4 s | 1 |
+| debian13 | 29.4 s | 4.7 s | 1 |
+| oraclelinux10 | 27.0 s | 6.1 s | 1 |
+| oraclelinux8 | 50.3 s | 11.0 s | 1 |
+| oraclelinux9 | 78.6 s | 22.8 s | 1 |
+| redhat10 | 23.1 s | 3.6 s | 1 |
+| redhat8 | 79.0 s | 20.5 s | 1 |
+| redhat9 | 73.0 s | 16.3 s | 1 |
+| rocky10 | 34.8 s | 4.2 s | 1 |
+| rocky8 | 75.6 s | 21.2 s | 1 |
+| rocky9 | 71.8 s | 20.9 s | 1 |
+| ubuntu22 | 18.2 s | 2.4 s | 1 |
+| ubuntu24 | 18.1 s | 3.4 s | 1 |
+| ubuntu26 | 18.3 s | 3.7 s | 1 |
+| **Mean** | **43.1 s** | **9.8 s** | 15 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
