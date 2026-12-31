@@ -99,7 +99,7 @@ When `rsyslog_exporter_version: latest`, the role queries the GitHub Releases AP
 
 ### Notes
 
-> When the AppArmor profile of rsyslogd can be extended (`/etc/apparmor.d/rsyslog.d`, Ubuntu 24.04 and later), the role allows it to run the exporter, which itself runs unconfined.
+> When the AppArmor profile of rsyslogd can be extended (`/etc/apparmor.d/rsyslog.d`, Ubuntu 24.04 and later), the role allows it to run the exporter, which runs under the same profile: with `NoNewPrivileges`, set in the service since Ubuntu 24.04, it cannot leave it.
 >
 > The version must be 1.1.0 or later: the `-silent` option used in stats.conf does not exist before.
 >

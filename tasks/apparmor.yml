@@ -5,11 +5,16 @@
     path: /etc/apparmor.d/rsyslog.d
   register: __apparmor_dir
 
+# "ix": the exporter keeps the profile of rsyslogd. Any other mode is refused by NoNewPrivileges, set in the service since Ubuntu 24.04
 - name: "Allow rsyslogd to run the exporter in AppArmor"
   ansible.builtin.copy:
     content: |
-      {{ rsyslog_exporter_install_dir }}/{{ rsyslog_exporter_bin_name }} Ux,
-      signal (send) peer=unconfined,
+      {{ rsyslog_exporter_install_dir }}/{{ rsyslog_exporter_bin_name }} mrix,
+      signal (send, receive) peer=rsyslogd,
+      # Metrics about the process itself, and number of open files read by impstats
+      @{PROC}/@{pid}/{fd/,stat,limits,cgroup,mountinfo,net/netstat,net/snmp} r,
+      @{PROC}/sys/net/core/somaxconn r,
+      /sys/fs/cgroup/{,**/}cpu.max r,
     dest: /etc/apparmor.d/rsyslog.d/rsyslog_exporter
     owner: root
     group: root
